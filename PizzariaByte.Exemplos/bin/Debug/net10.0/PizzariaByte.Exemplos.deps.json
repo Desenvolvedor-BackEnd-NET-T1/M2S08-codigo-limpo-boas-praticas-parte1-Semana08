@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "PizzariaByte.Exemplos/1.0.0": {
+        "dependencies": {
+          "PizzariaByte.Regras": "1.0.0"
+        },
+        "runtime": {
+          "PizzariaByte.Exemplos.dll": {}
+        }
+      },
+      "PizzariaByte.Regras/1.0.0": {
+        "runtime": {
+          "PizzariaByte.Regras.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PizzariaByte.Exemplos/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PizzariaByte.Regras/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
