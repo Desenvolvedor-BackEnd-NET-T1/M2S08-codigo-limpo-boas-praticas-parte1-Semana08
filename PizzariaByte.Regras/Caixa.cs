@@ -8,7 +8,7 @@ public static class Caixa
     public static decimal FecharPedido(Pedido pedido)
     {
         if (pedido.Itens.Count == 0)
-            throw new InvalidOperationException(
+            throw new PedidoInvalidoException(
                 "O pedido não tem itens.");
 
         decimal total = SomarItens(pedido.Itens);

@@ -11,7 +11,7 @@ static class C06_NaoEngula
         {
             FecharComRegistro(pedido);
         }
-        catch (ArgumentException erro)
+        catch (PedidoInvalidoException erro)
         {
             Console.WriteLine($"Tela: {erro.Message}");
         }

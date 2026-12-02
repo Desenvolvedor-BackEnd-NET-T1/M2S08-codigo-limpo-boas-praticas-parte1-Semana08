@@ -13,7 +13,7 @@ static class C05_TryCatch
                 decimal preco = Cardapio.BuscarPreco(item);
                 Console.WriteLine($"{item}: R$ {preco:0.00}");
             }
-            catch (ArgumentException erro)
+            catch (PedidoInvalidoException erro)
             {
                 Console.WriteLine($"Ops: {erro.Message}. " +
                     "Digite de novo.");

@@ -4,18 +4,26 @@ namespace PizzariaByte.Regras;
 // R$ 5 por entrega de até 3 km, mais R$ 1,50 por km a mais.
 // Noite com chuva: 20% a mais no total.
 //
+// Essencial (refatorar: os testes continuam verdes)
 // 1. Rode os testes antes de mexer: dotnet test
-//    (os do MotoboyTestes passam, um está pulado)
+//    (os do MotoboyTestes passam, um está pulado).
 // 2. Renomeie com F2: Pg, Valor, km, k, chuva, t, v.
 //    O F2 também troca os nomes no MotoboyTestes.cs.
-// 3. Troque os números 5, 3, 1.5 e 0.2 por constantes.
-// 4. A conta do km está duplicada: faça o Pg usar o
+// 3. A conta do km está duplicada: faça o Pg usar o
 //    método Valor, em vez de repetir a regra.
-// 5. Distância zero ou negativa hoje é ignorada sem
-//    aviso. Lance uma ArgumentException com uma mensagem
-//    clara. No MotoboyTestes.cs, apague o Skip do último
-//    teste e rode de novo.
-// 6. Pronto quando: dotnet test fica todo verde.
+//    Rode dotnet test: tudo verde, nada mudou.
+//
+// Essencial (mudar o comportamento, só depois)
+// 4. Distância zero ou negativa hoje é ignorada sem
+//    aviso. No MotoboyTestes.cs, apague o Skip do
+//    último teste e rode: ele falha. Lance uma
+//    ArgumentException no Valor e rode de novo.
+//
+// Extra, se sobrar tempo
+// 5. Troque os números 5, 3, 1.5 e 0.2 por constantes.
+// 6. Coloque a distância recebida na mensagem do erro.
+//
+// Pronto quando: dotnet test fica todo verde.
 public static class Motoboy
 {
     // pagamento do motoboy no fim da noite

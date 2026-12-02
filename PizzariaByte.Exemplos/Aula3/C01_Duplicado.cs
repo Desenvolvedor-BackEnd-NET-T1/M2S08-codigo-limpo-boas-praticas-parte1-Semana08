@@ -4,12 +4,21 @@ static class C01_Duplicado
     public static void Executar()
     {
         var precos = new List<decimal> { 45, 45, 8 };
-        Console.WriteLine("Antes:  balcão " +
-            $"{TotalBalcaoAntes(precos, "BYTE10"):0.00} | " +
-            $"delivery {TotalDeliveryAntes(precos, "BYTE10"):0.00}");
-        Console.WriteLine("Depois: balcão " +
-            $"{TotalBalcao(precos, "BYTE10"):0.00} | " +
-            $"delivery {TotalDelivery(precos, "BYTE10"):0.00}");
+        string cupom = "BYTE10";
+
+        Console.WriteLine("Antes:");
+        Mostrar(TotalBalcaoAntes(precos, cupom),
+            TotalDeliveryAntes(precos, cupom));
+
+        Console.WriteLine("Depois:");
+        Mostrar(TotalBalcao(precos, cupom),
+            TotalDelivery(precos, cupom));
+    }
+
+    static void Mostrar(decimal balcao, decimal delivery)
+    {
+        Console.WriteLine($"  balcão   {balcao:0.00}");
+        Console.WriteLine($"  delivery {delivery:0.00}");
     }
 
     // ---------------------------------- antes: duas cópias

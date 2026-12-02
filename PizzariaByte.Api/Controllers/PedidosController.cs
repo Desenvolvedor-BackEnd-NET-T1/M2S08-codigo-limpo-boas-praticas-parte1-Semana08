@@ -3,8 +3,9 @@ using PizzariaByte.Regras;
 
 namespace PizzariaByte.Api.Controllers;
 
-// Aula 3. Erro de quem chamou (dado errado): 400 com a
-// mensagem. Erro nosso (bug): 500, e ninguém vê detalhes.
+// Aula 3. Pedido que quebra uma regra do negócio: 400,
+// com a mensagem (escrita para o cliente ler).
+// Qualquer outra exceção é falha nossa: 500, sem detalhes.
 [ApiController]
 [Route("api/[controller]")]
 public class PedidosController : ControllerBase
@@ -27,11 +28,7 @@ public class PedidosController : ControllerBase
             decimal total = Caixa.FecharPedido(pedido);
             return Ok(new { total });
         }
-        catch (ArgumentException erro)
-        {
-            return BadRequest(new { erro = erro.Message });
-        }
-        catch (InvalidOperationException erro)
+        catch (PedidoInvalidoException erro)
         {
             return BadRequest(new { erro = erro.Message });
         }

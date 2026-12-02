@@ -28,8 +28,8 @@ public class MotoboyTestes
         Assert.Equal(15.6m, total);
     }
 
-    // Passo 5 da prática: apague o (Skip = "...") abaixo
-    [Fact(Skip = "Aula 3: tire o Skip no passo 5")]
+    // Passo 4 da prática: apague o (Skip = "...") abaixo
+    [Fact(Skip = "Aula 3: tire o Skip no passo 4")]
     public void Distancia_zero_lanca_excecao()
     {
         var distancias = new List<int> { 2, 0 };
